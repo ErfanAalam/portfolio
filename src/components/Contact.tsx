@@ -91,10 +91,10 @@ export default function Contact() {
                 Prefer WhatsApp?
               </p>
               <a
-                href="https://wa.me/918030647364"
+                href="https://wa.me/918930647364"
                 className="inline-flex items-center gap-2 mt-2 text-[var(--color-primary)] font-medium hover:underline"
               >
-                <FiPhone />+91 8030647364
+                <FiPhone />+91 8930647364
               </a>
             </div>
           </motion.div>

@@ -13,9 +13,26 @@ import {
   SiMongodb,
   SiAmazon,
   SiPython,
+  SiTailwindcss,
+  SiGooglegemini,
 } from 'react-icons/si';
 
 const projects = [
+  {
+    title: 'The Resume Guy',
+    subtitle: 'AI-Powered Resume Builder & Editor',
+    description:
+      'A modern, AI-assisted resume builder with a Word-like full-document editor. Users can create resumes from a guided form, upload and auto-parse existing PDF/DOCX files with AI, and download pixel-perfect PDFs or editable DOCX files.',
+    highlights: [
+      'Word-like TipTap editor with live formatting controls',
+      'Gemini AI for resume parsing & summary enhancement',
+      'PDF/DOCX upload parsing via pdfjs-dist & mammoth',
+      'Print-based PDF export with A4 precision',
+    ],
+    tech: [SiNextdotjs, SiReact, SiTailwindcss, SiGooglegemini],
+    image: '/resumeguy.png',
+    live: 'https://the-resume-guy.vercel.app',
+  },
   {
     title: 'MyFootFirst',
     subtitle: 'Foot Scanning & E-Commerce Mobile App',
