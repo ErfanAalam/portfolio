@@ -26,11 +26,12 @@ I'm **Erfan Aalam**, a Fullstack Developer specializing in web and mobile app de
 
 ## 🛠️ Tech Stack
 
-- **Framework:** Next.js 14+ (App Router)
+- **Framework:** Next.js 16 (App Router)
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS v4
 - **Animations:** Framer Motion
-- **Icons:** React Icons (Feather Icons)
+- **Icons:** React Icons
+- **Contact form email:** Nodemailer
 - **Fonts:** Inter, Bodoni Moda, Playfair Display
 
 ## 🚀 Getting Started
@@ -57,7 +58,15 @@ yarn install
 pnpm install
 ```
 
-3. Run the development server:
+3. Set up the contact form email:
+```bash
+cp .env.example .env.local
+```
+Fill in `SMTP_USER` and `SMTP_PASS`. For Gmail, `SMTP_PASS` must be an
+[App Password](https://myaccount.google.com/apppasswords). Add the same
+variables to your hosting provider for production.
+
+4. Run the development server:
 ```bash
 npm run dev
 # or
@@ -66,7 +75,7 @@ yarn dev
 pnpm dev
 ```
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser
+5. Open [http://localhost:3000](http://localhost:3000) in your browser
 
 ## 📁 Project Structure
 
@@ -76,6 +85,7 @@ portfolio/
 │   ├── app/              # Next.js app router
 │   │   ├── layout.tsx   # Root layout
 │   │   ├── page.tsx     # Home page
+│   │   ├── api/contact/ # Contact form email endpoint
 │   │   └── globals.css  # Global styles & custom scrollbar
 │   └── components/       # React components
 │       ├── Header.tsx   # Navigation header

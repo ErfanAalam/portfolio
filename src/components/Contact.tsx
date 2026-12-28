@@ -11,9 +11,33 @@ export default function Contact() {
     message: '',
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [company, setCompany] = useState(''); // Honeypot, see the hidden field below
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [error, setError] = useState('');
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log(formData);
+    if (status === 'sending') return;
+    setStatus('sending');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, company }),
+      });
+      if (!response.ok) {
+        const data = await response.json().catch(() => null);
+        setError(data?.error ?? 'Your message could not be sent.');
+        setStatus('error');
+        return;
+      }
+      setFormData({ name: '', email: '', message: '' });
+      setStatus('sent');
+    } catch {
+      setError('Could not connect. Please check your internet connection.');
+      setStatus('error');
+    }
   };
 
   return (
@@ -106,15 +130,31 @@ export default function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             onSubmit={handleSubmit}
-            className="bg-[var(--bg-card)] md:p-10 rounded-2xl shadow-xl"
+            className="relative bg-[var(--bg-card)] p-6 md:p-10 rounded-2xl shadow-xl"
           >
+            {/* Hidden from people; bots that fill it in are ignored */}
+            <div className="absolute -left-[9999px]" aria-hidden="true">
+              <label htmlFor="contact-company">Company</label>
+              <input
+                id="contact-company"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+              />
+            </div>
+
             <div className="space-y-6">
               <div>
-                <label className="block text-sm mb-2 text-[var(--text-secondary)]">
+                <label htmlFor="contact-name" className="block text-sm mb-2 text-[var(--text-secondary)]">
                   Your Name
                 </label>
                 <input
+                  id="contact-name"
                   type="text"
+                  autoComplete="name"
+                  maxLength={100}
                   required
                   value={formData.name}
                   onChange={(e) =>
@@ -125,11 +165,14 @@ export default function Contact() {
               </div>
 
               <div>
-                <label className="block text-sm mb-2 text-[var(--text-secondary)]">
+                <label htmlFor="contact-email" className="block text-sm mb-2 text-[var(--text-secondary)]">
                   Email Address
                 </label>
                 <input
+                  id="contact-email"
                   type="email"
+                  autoComplete="email"
+                  maxLength={254}
                   required
                   value={formData.email}
                   onChange={(e) =>
@@ -140,11 +183,13 @@ export default function Contact() {
               </div>
 
               <div>
-                <label className="block text-sm mb-2 text-[var(--text-secondary)]">
+                <label htmlFor="contact-message" className="block text-sm mb-2 text-[var(--text-secondary)]">
                   Project Details
                 </label>
                 <textarea
+                  id="contact-message"
                   rows={5}
+                  maxLength={5000}
                   required
                   value={formData.message}
                   onChange={(e) =>
@@ -155,13 +200,28 @@ export default function Contact() {
               </div>
 
               <motion.button
+                type="submit"
+                disabled={status === 'sending'}
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
-                className="w-full py-3 rounded-lg bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)] text-white dark:text-black font-semibold flex items-center justify-center gap-2 shadow-lg"
+                className="w-full py-3 rounded-lg bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)] text-white dark:text-black font-semibold flex items-center justify-center gap-2 shadow-lg disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 <FiSend />
-                Send Message
+                {status === 'sending' ? 'Sending...' : 'Send Message'}
               </motion.button>
+
+              <div role="status" aria-live="polite" className="text-sm text-center">
+                {status === 'sent' && (
+                  <p className="text-green-700 dark:text-green-400">
+                    Thanks! Your message has been sent.
+                  </p>
+                )}
+                {status === 'error' && (
+                  <p className="text-red-700 dark:text-red-400">
+                    {error} You can also email me at erfankhansiwani@gmail.com.
+                  </p>
+                )}
+              </div>
 
               <p className="text-xs text-center text-[var(--text-tertiary)]">
                 I usually respond within 24 hours.

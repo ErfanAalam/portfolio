@@ -97,8 +97,8 @@ export const metadata: Metadata = {
     title: "Erfan Aalam | Fullstack Developer",
     description:
       "Portfolio of Erfan Aalam - Experienced Fullstack Developer specializing in web and mobile app development. Expert in React, Next.js, Flutter, and modern web technologies.",
-    site: "@Efan",
-    creator: "@Erfan Aalam",
+    site: "@ErfanAalam03",
+    creator: "@ErfanAalam03",
   },
   keywords: SITE_KEYWORDS,
   creator: "Erfan Aalam",
@@ -109,16 +109,7 @@ export const metadata: Metadata = {
     siteName: "Erfan Aalam Portfolio",
     description:
       "Portfolio of Erfan Aalam - Experienced Fullstack Developer specializing in web and mobile app development. Expert in React, Next.js, Flutter, and modern web technologies. Available for freelance projects.",
-    locale: "en-US",
-    images: [
-      {
-        url: "/favicon/favicon.ico",
-        width: 1200,
-        height: 630,
-        alt: "Erfan Aalam - Fullstack Developer Portfolio",
-        type: "image/png",
-      },
-    ],
+    locale: "en_US",
   },
   alternates: {
     canonical: "https://erfanaalam.in",
@@ -190,8 +181,8 @@ export default function RootLayout({
                 "https://x.com/ErfanAalam03",
               ],
               alumniOf: {
-                "@type": "Organization",
-                name: "IT Company",
+                "@type": "CollegeOrUniversity",
+                name: "Poornima University",
               },
             }),
           }}

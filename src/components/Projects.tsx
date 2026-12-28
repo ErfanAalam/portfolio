@@ -1,23 +1,73 @@
 'use client';
 
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { FiExternalLink, FiGithub } from 'react-icons/fi';
+import Image from 'next/image';
+import { FiExternalLink } from 'react-icons/fi';
+import type { IconType } from 'react-icons';
 import { useRef } from 'react';
 import {
   SiReact,
   SiNextdotjs,
-  SiNodedotjs,
   SiFlutter,
   SiFirebase,
   SiPostgresql,
-  SiMongodb,
   SiAmazon,
   SiPython,
   SiTailwindcss,
   SiGooglegemini,
+  SiDart,
+  SiTypescript,
+  SiBun,
+  SiWebrtc,
+  SiRazorpay,
+  SiVercel,
+  SiAppstore,
+  SiGoogleplay,
 } from 'react-icons/si';
 
-const projects = [
+type Project = {
+  title: string;
+  subtitle: string;
+  description: string;
+  highlights: string[];
+  tech: IconType[];
+  image: string;
+  links: { label: string; href: string; icon?: IconType }[];
+};
+
+const projects: Project[] = [
+  {
+    title: 'BookMeStays',
+    subtitle: 'Video-First Hotel Booking Platform',
+    description:
+      'A booking platform for hotels, villas, farmhouses, homestays and heritage stays across India. Guests can watch real video walkthroughs of a property before they book it.',
+    highlights: [
+      'Video tours so guests see the property before booking',
+      'Search by city, dates, guests, mood & property type',
+      'Razorpay payments with all-in, GST-inclusive pricing',
+      'Curated collections, local experiences & travel blog',
+    ],
+    tech: [SiNextdotjs, SiReact, SiTailwindcss, SiRazorpay],
+    image: '/bookmestays.jpg',
+    links: [{ label: 'View Live Project', href: 'https://www.bookmestays.in' }],
+  },
+  {
+    title: 'Designer Drives India',
+    subtitle: 'Tours & Travel Website',
+    description:
+      'A travel website for bespoke, chauffeur-driven journeys across India, the Himalayas and beyond. Visitors can explore destinations, compare tour packages, browse the car fleet and plan a custom trip.',
+    highlights: [
+      'Tour packages with duration, pricing & trip style',
+      'Trip enquiry by destination, date, travellers & budget',
+      'Chauffeur-driven car rental fleet with daily rates',
+      'Destination guides, travel blog & WhatsApp contact',
+    ],
+    tech: [SiNextdotjs, SiReact, SiTailwindcss, SiVercel],
+    image: '/designer-drives-india.jpg',
+    links: [
+      { label: 'View Live Project', href: 'https://designerdrivesindia.vercel.app' },
+    ],
+  },
   {
     title: 'The Resume Guy',
     subtitle: 'AI-Powered Resume Builder & Editor',
@@ -31,7 +81,12 @@ const projects = [
     ],
     tech: [SiNextdotjs, SiReact, SiTailwindcss, SiGooglegemini],
     image: '/resumeguy.png',
-    live: 'https://the-resume-guy.vercel.app',
+    links: [
+      {
+        label: 'View Live Project',
+        href: 'https://the-resume-guy.vercel.app',
+      },
+    ],
   },
   {
     title: 'MyFootFirst',
@@ -45,7 +100,13 @@ const projects = [
     ],
     tech: [SiReact, SiPython, SiFirebase],
     image: '/my-foot-first.jpeg',
-    live:'https://play.google.com/store/apps/details?id=com.myfootfirst&hl=en_IN&pli=1'
+    links: [
+      {
+        label: 'Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.myfootfirst&hl=en_IN&pli=1',
+        icon: SiGoogleplay,
+      },
+    ],
   },
   {
     title: 'Xegality',
@@ -59,7 +120,12 @@ const projects = [
     ],
     tech: [SiReact, SiNextdotjs, SiPostgresql],
     image: '/xegality.jpeg',
-    live:'https://xegality.com'
+    links: [
+      {
+        label: 'View Live Project',
+        href: 'https://xegality.com',
+      },
+    ],
   },
   {
     title: 'Eyeric',
@@ -73,39 +139,43 @@ const projects = [
     ],
     tech: [SiNextdotjs, SiPostgresql, SiAmazon],
     image: '/eyeric.png',
-    live: 'https://eyeric.in',
+    links: [
+      {
+        label: 'View Live Project',
+        href: 'https://eyeric.in',
+      },
+    ],
   },
   {
-    title: 'CricStock11',
-    subtitle: 'Real-Time Fantasy Trading Platform',
+    title: 'Amigo Chats',
+    subtitle: 'Real-Time Chat & Calling App · iOS & Android',
     description:
-      'A fantasy cricket platform that simulates a stock market where player values change in real time based on live match data.',
+      'A cross-platform messaging app, live on both the App Store and Google Play. Friends can chat one to one or in groups, share media, and talk over voice and video calls, backed by an admin dashboard for user management and monitoring.',
     highlights: [
-      'Live WebSocket-based price updates',
-      'Cricket webhook APIs & valuation engine',
-      'High-frequency real-time transactions',
+      'One-to-one and group voice & video calls over WebRTC',
+      'Group chats with read ticks, typing indicators & voice notes',
+      'Share photos, videos, documents, stickers & GIFs',
+      'App Lock with PIN, plus block & report controls',
     ],
-    tech: [SiReact, SiNodedotjs, SiMongodb],
-    image: '/crickstock.jpeg',
-  },
-  {
-    title: 'Amigo',
-    subtitle: 'Real-Time Chat & VoIP App',
-    description:
-      'A scalable real-time chat and calling application with secure messaging, analytics, and admin-level monitoring.',
-    highlights: [
-      'WebRTC-based audio/video calling',
-      'High-volume real-time messaging',
-      'Custom admin dashboard & analytics',
+    tech: [SiFlutter, SiDart, SiTypescript, SiBun, SiNextdotjs, SiWebrtc],
+    image: '/amigo.jpg',
+    links: [
+      {
+        label: 'App Store',
+        href: 'https://apps.apple.com/in/app/amigo-chats/id6834751179',
+        icon: SiAppstore,
+      },
+      {
+        label: 'Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.aiexch.amigo',
+        icon: SiGoogleplay,
+      },
     ],
-    tech: [SiFlutter, SiNodedotjs],
-    image: '/amigo.png',
-    live:'https://play.google.com/store/apps/details?id=com.aiexch.amigo&hl=en_IN'
   },
 ];
 
 // 3D Card Component
-function ProjectCard({ project, index }: { project: typeof projects[0]; index: number }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -162,13 +232,19 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
           bg-gradient-to-br from-[var(--color-primary)]/10 to-[var(--color-secondary)]/10
           p-1 backdrop-blur-sm">
           <div className="relative rounded-2xl overflow-hidden">
-            <motion.img
-              src={project.image}
-              alt={project.title}
-              className="w-full h-auto object-cover aspect-video"
+            <motion.div
+              className="relative aspect-video"
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.4 }}
-            />
+            >
+              <Image
+                src={project.image}
+                alt={`${project.title} preview`}
+                fill
+                sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </motion.div>
             {/* Gradient overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             
@@ -277,34 +353,34 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
           ))}
         </div>
 
-        {/* CTA Button */}
-        {project.live && (
-          <motion.a
-            href={project.live}
-            target="_blank"
-            rel="noopener noreferrer"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.1 + 0.4 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl
-              bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)]
-              text-white font-medium text-sm
-              shadow-lg shadow-[var(--color-primary)]/30
-              hover:shadow-xl hover:shadow-[var(--color-primary)]/50
-              transition-all group text-[var(--text-primary)] dark:text-black"
-          >
-            View Live Project
-            <motion.span
-              animate={{ x: [0, 4, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
+        {/* CTA Buttons */}
+        <div className="flex flex-wrap gap-3">
+          {project.links.map(({ label, href, icon: LinkIcon }) => (
+            <motion.a
+              key={href}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title}: ${label}`}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 + 0.4 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl
+                bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)]
+                text-white dark:text-black font-medium text-sm
+                shadow-lg shadow-[var(--color-primary)]/30
+                hover:shadow-xl hover:shadow-[var(--color-primary)]/50
+                transition-shadow group"
             >
+              {LinkIcon && <LinkIcon className="text-base" />}
+              {label}
               <FiExternalLink className="group-hover:rotate-45 transition-transform" />
-            </motion.span>
-          </motion.a>
-        )}
+            </motion.a>
+          ))}
+        </div>
       </motion.div>
     </motion.div>
   );
